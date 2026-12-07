@@ -6,9 +6,15 @@ const $padList = document.querySelectorAll(".pad");
 
 function declencherSon(event) {
   const clickedElement = event.currentTarget;
-}
 
-const soundType = clickedElement.getA;
+  const soundType = clickedElement.getAttribute("data-son");
+
+  const soundName = "son" + "-" + soundType;
+
+  const audioElement = document.getElementById(soundName);
+
+  audioElement.play();
+}
 
 $padList.forEach((pad) => {
   pad.addEventListener("click", declencherSon);
